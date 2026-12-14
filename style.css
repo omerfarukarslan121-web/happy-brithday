@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff7fb, #ffd9e9);
+    color: #bd5484;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, white 2px, transparent 3px),
+        radial-gradient(circle at 80% 70%, white 2px, transparent 3px);
+    background-size: 65px 65px;
+    pointer-events: none;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    text-align: center;
+}
+
+#content {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 22px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid white;
+    border-radius: 28px;
+    box-shadow: 0 12px 40px rgba(210, 100, 150, 0.12);
+    animation: appear 0.7s ease;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 43px);
+    margin: 20px 0;
+    color: #d65b91;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #94647c;
+}
+
+.sparkle {
+    font-size: 48px;
+    color: #ed9cbd;
+}
+
+button {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    background: #e985b0;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e985b055;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+small {
+    display: block;
+    margin-top: 20px;
+    color: #b88ba0;
+}
+
+.gift, .cake {
+    font-size: 90px;
+    margin: 20px;
+    animation: float 2s infinite ease-in-out;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    top: -20px;
+    animation: fall 3s linear forwards;
+    font-size: 22px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
