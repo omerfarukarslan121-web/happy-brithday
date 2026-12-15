@@ -507,7 +507,7 @@ function showLetter() {
             </p>
 
             <p>
-            Kendine iyi bak. 
+            Kendine iyi bak.
             </p>
 
             <div class="letter-signature">
