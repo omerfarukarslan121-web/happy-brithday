@@ -6,11 +6,14 @@
 
 body {
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: 'Trebuchet MS', sans-serif;
     background: linear-gradient(135deg, #fff7fb, #ffd9e9);
     color: #bd5484;
 }
+
+/* ARKA PLAN */
 
 .background {
     position: fixed;
@@ -29,17 +32,27 @@ body {
 }
 
 @keyframes starMove {
+
     0% {
         transform: translateY(110vh) translateX(0) rotate(0deg);
         opacity: 0;
     }
-    15% { opacity: 0.9; }
-    85% { opacity: 0.9; }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    85% {
+        opacity: 0.9;
+    }
+
     100% {
         transform: translateY(-15vh) translateX(35px) rotate(180deg);
         opacity: 0;
     }
 }
+
+/* ANA EKRAN */
 
 .container {
     position: relative;
@@ -48,14 +61,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 22px;
+    padding: 15px;
     text-align: center;
 }
 
 #content {
     width: 100%;
     max-width: 420px;
-    padding: 35px 22px;
+    padding: 25px 18px;
     background: rgba(255,255,255,0.8);
     border: 1px solid white;
     border-radius: 28px;
@@ -80,6 +93,8 @@ p {
     font-size: 48px;
     color: #ed9cbd;
 }
+
+/* BUTONLAR */
 
 button {
     border: none;
@@ -108,6 +123,8 @@ small {
     animation: float 2s infinite ease-in-out;
 }
 
+/* KONFETİ */
+
 #confetti {
     position: fixed;
     inset: 0;
@@ -123,11 +140,15 @@ small {
     font-size: 22px;
 }
 
+/* ANİMASYONLAR */
+
 @keyframes appear {
+
     from {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -135,30 +156,21 @@ small {
 }
 
 @keyframes float {
-    50% { transform: translateY(-12px); }
+
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
 @keyframes fall {
+
     to {
         transform: translateY(110vh) rotate(500deg);
         opacity: 0;
     }
 }
-/* MEKTUP BOYUT DÜZENLEMESİ */
 
-body {
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-
-.container {
-    min-height: 100vh;
-    padding: 15px;
-}
-
-#content {
-    padding: 25px 18px;
-}
+/* MEKTUP */
 
 .letter-paper {
     padding: 18px 15px;
@@ -182,4 +194,151 @@ body {
 
 .letter-signature strong {
     font-size: 17px;
+}
+
+/* KEMAN OYUNU */
+
+body.violin-mode {
+    background: linear-gradient(135deg, #f1e5d1, #dfc9a9);
+    color: #765337;
+}
+
+body.violin-mode .background {
+    opacity: 0.12;
+}
+
+body.violin-mode #content {
+    background: #fffaf1;
+    border: 1px solid #e2cfb2;
+    box-shadow: 0 12px 35px #795b3820;
+}
+
+.violin-game {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    color: #765337;
+}
+
+.violin-game h1 {
+    color: #80552f;
+    font-size: clamp(25px, 7vw, 34px);
+    margin: 10px 0;
+}
+
+.violin-game p {
+    color: #80664d;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.violin-icon {
+    font-size: 43px;
+    margin-bottom: 5px;
+}
+
+/* OYUN KURALLARI */
+
+.game-rules {
+    background: #f6eddf;
+    border: 1px solid #dfc9aa;
+    border-radius: 13px;
+    padding: 12px;
+    color: #80664d;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* KEMAN SAYACI */
+
+.game-counter {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #765337;
+}
+
+/* 8x8 OYUN TAHTASI */
+
+.violin-board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto 15px;
+    border: 3px solid #a98259;
+    border-radius: 9px;
+    overflow: hidden;
+    gap: 1px;
+    background: #c7a981;
+}
+
+/* OYUN KARELERİ */
+
+.violin-cell {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: clamp(17px, 5vw, 27px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.violin-cell:active {
+    transform: scale(0.92);
+}
+
+/* RENKLİ BÖLGELER */
+
+.region-0,
+.region-2,
+.region-4,
+.region-6 {
+    background: #f7eddd;
+}
+
+.region-1,
+.region-3,
+.region-5,
+.region-7 {
+    background: #ead9bd;
+}
+
+/* OYUN MESAJI */
+
+.game-message {
+    min-height: 42px;
+    margin: 12px 0 !important;
+    font-size: 13px !important;
+}
+
+.game-success {
+    color: #547444 !important;
+    font-weight: bold;
+}
+
+/* YENİDEN BAŞLAT */
+
+#resetGame {
+    background: #8b633e;
+    box-shadow: 0 5px 15px #8b633e33;
+}
+
+/* KÜÇÜK TELEFON EKRANLARI */
+
+@media (max-width: 380px) {
+
+    #content {
+        padding: 20px 12px;
+    }
+
+    .violin-board {
+        gap: 1px;
+    }
+
 }
