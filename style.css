@@ -15,14 +15,35 @@ body {
 .background {
     position: fixed;
     inset: 0;
-    background:
-        radial-gradient(circle at 20% 20%, white 2px, transparent 3px),
-        radial-gradient(circle at 80% 70%, white 2px, transparent 3px);
-    background-size: 65px 65px;
     pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    opacity: 0;
+    animation: starMove linear infinite;
+    text-shadow: 0 0 8px #ffffff, 0 0 15px #ed9cbd;
+}
+
+@keyframes starMove {
+    0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% {
+        transform: translateY(-15vh) translateX(35px) rotate(180deg);
+        opacity: 0;
+    }
 }
 
 .container {
+    position: relative;
+    z-index: 2;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -92,6 +113,7 @@ small {
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+    z-index: 3;
 }
 
 .particle {
@@ -121,4 +143,43 @@ small {
         transform: translateY(110vh) rotate(500deg);
         opacity: 0;
     }
+}
+/* MEKTUP BOYUT DÜZENLEMESİ */
+
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 15px;
+}
+
+#content {
+    padding: 25px 18px;
+}
+
+.letter-paper {
+    padding: 18px 15px;
+    line-height: 1.55;
+}
+
+.letter-paper h2 {
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.letter-paper p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 11px;
+}
+
+.letter-signature {
+    margin-top: 18px;
+}
+
+.letter-signature strong {
+    font-size: 17px;
 }
