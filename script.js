@@ -511,8 +511,8 @@ function showLetter() {
             </p>
 
             <div class="letter-signature">
-                Ömer</>
-                <strong>Faruk Arslan</strong>
+            
+            
             </div>
 
         </div>
